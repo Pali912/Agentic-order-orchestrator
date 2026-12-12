@@ -1,0 +1,335 @@
+{
+  "timestamp_utc": "2026-12-12T04:04:08.402516+00:00",
+  "automated_test_suite": {
+    "returncode": 0,
+    "stdout": "..............                                                           [100%]\n14 passed in 0.61s",
+    "stderr": ""
+  },
+  "repository": "https://github.com/Pali912/Agentic-order-orchestrator",
+  "git_commit_before_benchmark": "66744fa",
+  "machine": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "python_executable": "E:\\agentic-order-orchestrator\\.venv\\Scripts\\python.exe",
+    "cpu": "AMD Ryzen 7 7435HS                             ",
+    "physical_cores": 8,
+    "logical_processors": 16,
+    "ram_gb": 15.82,
+    "gpu": [
+      "NVIDIA GeForce RTX 4050 Laptop GPU"
+    ]
+  },
+  "docker_compose_status_before": "NAME                  IMAGE                                                 COMMAND                  SERVICE         CREATED        STATUS                    PORTS\norder-elasticsearch   docker.elastic.co/elasticsearch/elasticsearch:9.6.0   \"/bin/tini -- /usr/l\u2026\"   elasticsearch   41 hours ago   Up 38 minutes             127.0.0.1:9200->9200/tcp\norder-grafana         grafana/grafana:13.4.0                                \"/run.sh\"                grafana         10 hours ago   Up 38 minutes             127.0.0.1:3000->3000/tcp\norder-kafka           apache/kafka:4.4.0                                    \"/__cacert_entrypoin\u2026\"   kafka           44 hours ago   Up 38 minutes (healthy)   0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp\norder-kafka-ui        provectuslabs/kafka-ui:latest                         \"/bin/sh -c 'java --\u2026\"   kafka-ui        44 hours ago   Up 38 minutes             0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp\norder-postgres        postgres:16-alpine                                    \"docker-entrypoint.s\u2026\"   postgres        44 hours ago   Up 38 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp\norder-prometheus      prom/prometheus:v3.13.7                               \"/bin/prometheus --c\u2026\"   prometheus      10 hours ago   Up 38 minutes             127.0.0.1:9090->9090/tcp",
+  "docker_stats_before": {
+    "returncode": 0,
+    "containers": [
+      "order-grafana|1.43%|255.7MiB / 7.664GiB|3.26%",
+      "order-prometheus|0.87%|54.55MiB / 7.664GiB|0.70%",
+      "order-elasticsearch|0.63%|1.124GiB / 7.664GiB|14.67%",
+      "order-kafka-ui|0.11%|306.6MiB / 7.664GiB|3.91%",
+      "order-postgres|0.06%|57.56MiB / 7.664GiB|0.73%",
+      "order-kafka|1.46%|919.4MiB / 7.664GiB|11.71%"
+    ],
+    "error": null
+  },
+  "docker_stats_after": {
+    "returncode": 0,
+    "containers": [
+      "order-grafana|1.88%|255.8MiB / 7.664GiB|3.26%",
+      "order-prometheus|0.40%|55.55MiB / 7.664GiB|0.71%",
+      "order-elasticsearch|1.27%|1.125GiB / 7.664GiB|14.68%",
+      "order-kafka-ui|0.11%|307MiB / 7.664GiB|3.91%",
+      "order-postgres|0.07%|69.11MiB / 7.664GiB|0.88%",
+      "order-kafka|1.59%|926.6MiB / 7.664GiB|11.81%"
+    ],
+    "error": null
+  },
+  "database_preflight": {
+    "postgres_version": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "database_size": "13 MB",
+    "existing_active_orders": 0,
+    "existing_scheduled_retry_jobs": 0,
+    "existing_unpublished_outbox_records": 0,
+    "carrier_free_capacity_at_preflight": 100,
+    "inventory_after_local_test_stock_preparation": {
+      "sku": "LAPTOP-001",
+      "available": 1880,
+      "reserved": 0
+    }
+  },
+  "baseline_failure_injection_rates": {
+    "FAIL_RATE_INVENTORY": 0.0,
+    "FAIL_RATE_CARRIER": 0.0,
+    "FAIL_RATE_SHIPPING": 0.0
+  },
+  "baseline_runs": [
+    {
+      "name": "sustained_5_rps",
+      "target_arrival_rate_per_second": 5.0,
+      "scheduled_duration_seconds": 60,
+      "actual_submission_window_seconds": 59.812,
+      "actual_accepted_arrival_rate_per_second": 5.016,
+      "requested": 300,
+      "submitted": 300,
+      "accepted_by_api": 300,
+      "api_submission_errors": 0,
+      "terminal_status_counts": {
+        "fulfilled": 300
+      },
+      "terminal_orders": 300,
+      "fulfilled": 300,
+      "fulfillment_success_percent": 100.0,
+      "end_to_end_wall_time_seconds": 61.866,
+      "fulfilled_orders_per_minute_including_drain": 290.95,
+      "db_latency_seconds": {
+        "mean_all_terminal": 2.055,
+        "p50_all_terminal": 2.086,
+        "p95_all_terminal": 2.553,
+        "p99_all_terminal": 2.74,
+        "mean_fulfilled": 2.055,
+        "p50_fulfilled": 2.086,
+        "p95_fulfilled": 2.553,
+        "p99_fulfilled": 2.74
+      },
+      "orders_with_retry_scheduled_attempts": 0,
+      "total_retry_attempts_scheduled_in_order_rows": 0,
+      "worker_metric_deltas": {
+        "fulfillment_worker_events_processed_total": 1498.0,
+        "fulfillment_worker_up": 0.0
+      },
+      "polling_method": "Direct PostgreSQL status and created_at/updated_at timestamps; no HTTP polling latency included.",
+      "submission_errors": [],
+      "incomplete_order_ids": [],
+      "api_accept_latency_ms": {
+        "p50": 13.47,
+        "p95": 23.94,
+        "p99": 29.03
+      }
+    },
+    {
+      "name": "sustained_8_rps_trial_1",
+      "target_arrival_rate_per_second": 8.0,
+      "scheduled_duration_seconds": 60,
+      "actual_submission_window_seconds": 59.905,
+      "actual_accepted_arrival_rate_per_second": 8.013,
+      "requested": 480,
+      "submitted": 480,
+      "accepted_by_api": 480,
+      "api_submission_errors": 0,
+      "terminal_status_counts": {
+        "fulfilled": 480
+      },
+      "terminal_orders": 480,
+      "fulfilled": 480,
+      "fulfillment_success_percent": 100.0,
+      "end_to_end_wall_time_seconds": 61.975,
+      "fulfilled_orders_per_minute_including_drain": 464.7,
+      "db_latency_seconds": {
+        "mean_all_terminal": 2.354,
+        "p50_all_terminal": 2.344,
+        "p95_all_terminal": 2.888,
+        "p99_all_terminal": 3.048,
+        "mean_fulfilled": 2.354,
+        "p50_fulfilled": 2.344,
+        "p95_fulfilled": 2.888,
+        "p99_fulfilled": 3.048
+      },
+      "orders_with_retry_scheduled_attempts": 0,
+      "total_retry_attempts_scheduled_in_order_rows": 0,
+      "worker_metric_deltas": {
+        "fulfillment_worker_events_processed_total": 2398.0,
+        "fulfillment_worker_up": 0.0
+      },
+      "polling_method": "Direct PostgreSQL status and created_at/updated_at timestamps; no HTTP polling latency included.",
+      "submission_errors": [],
+      "incomplete_order_ids": [],
+      "api_accept_latency_ms": {
+        "p50": 15.67,
+        "p95": 30.18,
+        "p99": 47.68
+      }
+    },
+    {
+      "name": "sustained_8_rps_trial_2",
+      "target_arrival_rate_per_second": 8.0,
+      "scheduled_duration_seconds": 60,
+      "actual_submission_window_seconds": 59.901,
+      "actual_accepted_arrival_rate_per_second": 8.013,
+      "requested": 480,
+      "submitted": 480,
+      "accepted_by_api": 480,
+      "api_submission_errors": 0,
+      "terminal_status_counts": {
+        "fulfilled": 480
+      },
+      "terminal_orders": 480,
+      "fulfilled": 480,
+      "fulfillment_success_percent": 100.0,
+      "end_to_end_wall_time_seconds": 62.484,
+      "fulfilled_orders_per_minute_including_drain": 460.91,
+      "db_latency_seconds": {
+        "mean_all_terminal": 2.408,
+        "p50_all_terminal": 2.432,
+        "p95_all_terminal": 2.918,
+        "p99_all_terminal": 3.224,
+        "mean_fulfilled": 2.408,
+        "p50_fulfilled": 2.432,
+        "p95_fulfilled": 2.918,
+        "p99_fulfilled": 3.224
+      },
+      "orders_with_retry_scheduled_attempts": 0,
+      "total_retry_attempts_scheduled_in_order_rows": 0,
+      "worker_metric_deltas": {
+        "fulfillment_worker_events_processed_total": 2405.0,
+        "fulfillment_worker_up": 0.0
+      },
+      "polling_method": "Direct PostgreSQL status and created_at/updated_at timestamps; no HTTP polling latency included.",
+      "submission_errors": [],
+      "incomplete_order_ids": [],
+      "api_accept_latency_ms": {
+        "p50": 15.51,
+        "p95": 27.43,
+        "p99": 36.19
+      }
+    }
+  ],
+  "failure_campaign": {
+    "status": "completed",
+    "summary": {
+      "name": "failure_injection_20pct_each_step",
+      "target_arrival_rate_per_second": 2.0,
+      "scheduled_duration_seconds": 50,
+      "actual_submission_window_seconds": 49.525,
+      "actual_accepted_arrival_rate_per_second": 2.019,
+      "requested": 100,
+      "submitted": 100,
+      "accepted_by_api": 100,
+      "api_submission_errors": 0,
+      "terminal_status_counts": {
+        "fulfilled": 100
+      },
+      "terminal_orders": 100,
+      "fulfilled": 100,
+      "fulfillment_success_percent": 100.0,
+      "end_to_end_wall_time_seconds": 89.0,
+      "fulfilled_orders_per_minute_including_drain": 67.42,
+      "db_latency_seconds": {
+        "mean_all_terminal": 6.287,
+        "p50_all_terminal": 2.555,
+        "p95_all_terminal": 14.613,
+        "p99_all_terminal": 41.257,
+        "mean_fulfilled": 6.287,
+        "p50_fulfilled": 2.555,
+        "p95_fulfilled": 14.613,
+        "p99_fulfilled": 41.257
+      },
+      "orders_with_retry_scheduled_attempts": 44,
+      "total_retry_attempts_scheduled_in_order_rows": 50,
+      "worker_metric_deltas": {
+        "fulfillment_worker_retries_scheduled_total": 61.0,
+        "fulfillment_worker_events_processed_total": 621.0,
+        "fulfillment_worker_up": 0.0
+      },
+      "polling_method": "Direct PostgreSQL status and created_at/updated_at timestamps; no HTTP polling latency included.",
+      "submission_errors": [],
+      "incomplete_order_ids": [],
+      "api_accept_latency_ms": {
+        "p50": 12.85,
+        "p95": 18.09,
+        "p99": 19.3
+      }
+    },
+    "database_outcome": {
+      "orders_by_terminal_status": [
+        {
+          "status": "fulfilled",
+          "count": 100,
+          "attempts": 50
+        }
+      ],
+      "retry_jobs_by_step_and_status": [
+        {
+          "failed_step": "allocate_carrier",
+          "status": "dispatched",
+          "count": 24
+        },
+        {
+          "failed_step": "reserve_inventory",
+          "status": "dispatched",
+          "count": 11
+        },
+        {
+          "failed_step": "ship_order",
+          "status": "dispatched",
+          "count": 26
+        }
+      ],
+      "orders_with_at_least_one_retry_scheduled": 44,
+      "orders_fulfilled_after_retry_was_scheduled": 44,
+      "retry_recovery_rate_percent_among_retry_affected_orders": 100.0,
+      "orders_in_dead_letter_queue": 0,
+      "orders_by_failed_step_and_terminal_status": [
+        {
+          "failed_step": null,
+          "status": "fulfilled",
+          "count": 100
+        }
+      ],
+      "carrier_allocations_by_status": [
+        {
+          "status": "fulfilled",
+          "count": 100
+        }
+      ],
+      "shipments_by_status": [
+        {
+          "status": "fulfilled",
+          "count": 100
+        }
+      ],
+      "pending_orders_after_drain": 0,
+      "inventory_reserved_after_failure_campaign": 0,
+      "retry_semantics_note": "The orders.attempts field records retry scheduling attempts. A fulfilled order with attempts > 0 is counted as fulfilled after a retry was scheduled; no claim is made about individual retry execution without corroborating terminal order state."
+    },
+    "worker_metric_deltas": {
+      "fulfillment_worker_retries_scheduled_total": 61.0,
+      "fulfillment_worker_events_processed_total": 621.0,
+      "fulfillment_worker_up": 0.0
+    },
+    "failure_rates": {
+      "inventory": 0.2,
+      "carrier": 0.2,
+      "shipping": 0.2,
+      "seed": "42"
+    }
+  },
+  "inventory_after": [
+    {
+      "sku": "LAPTOP-001",
+      "available": 500,
+      "reserved": 0
+    }
+  ],
+  "database_order_status_totals_after_all_tests": [
+    {
+      "status": "cancelled",
+      "count": 2
+    },
+    {
+      "status": "fulfilled",
+      "count": 2111
+    }
+  ],
+  "worker_metrics_after": {
+    "fulfillment_worker_up": 1.0
+  },
+  "measurement_definition": {
+    "arrival_model": "Open-loop fixed arrival schedule; each POST is scheduled independently at the target rate.",
+    "latency": "PostgreSQL updated_at minus created_at for the final terminal order state.",
+    "throughput": "Fulfilled orders divided by batch wall time from the first scheduled submission until the batch drains.",
+    "baseline": "Zero failure injection; failure-injection campaign reported separately.",
+    "percentiles": "Nearest-rank P50/P95/P99."
+  },
+  "json_artifact": "benchmark-results/final_benchmark_20261212T040408Z.json",
+  "markdown_artifact": "benchmark-results/final_benchmark_20261212T040408Z.md"
+}
