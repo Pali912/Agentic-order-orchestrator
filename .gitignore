@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Testing
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+# Generated incident reports
+artifacts/
+
+# Backups and generated runtime data
+*.bak
+services/triage-agent/runs.jsonl

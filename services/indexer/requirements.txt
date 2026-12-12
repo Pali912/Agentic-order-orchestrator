@@ -1,0 +1,4 @@
+
+aiokafka>=0.11,<1.0
+elasticsearch[async]==9.6.0
+python-dotenv>=1.0,<2.0
